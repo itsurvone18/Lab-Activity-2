@@ -48,6 +48,8 @@ public abstract class Vehicle {
         return calculateAge() > 25;
     }
 
+    public abstract void move();
+
     public abstract void moveForward();
 
     public abstract void moveBackward();

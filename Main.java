@@ -11,6 +11,10 @@ public class Main {
         vehicle.moveRight();
     }
 
+    public static void performService(Serviceable item) {
+        item.service();
+    }
+
     public static void main(String[] args) {
 
         Vehicle vehicle1 = new Truck("Nissan", "Navarra", 1995, 4);
@@ -39,10 +43,11 @@ public class Main {
         System.out.println("Vintage: " + vehicle2.isVintage());
         printAction(vehicle2);
 
-        System.out.println("=== Demo 2: Method Parameter ===");
+        System.out.println("=== Method Parameter ===");
 
         Car car = new Car("Tesla", "Roadster", 2026, 4);
         Motorcycle motor = new Motorcycle("NMAX", "V3", 2026, "Matic");
+        Truck truck = new Truck("Hino", "500", 2024, 8);
 
         printDetails(car);
         printAction(car);
@@ -58,17 +63,24 @@ public class Main {
         printAction(motor);
         System.out.println();
 
-        System.out.println("=== Demo 3: Polymorphic Array ===");
+        System.out.println("=== Polymorphic Array ===");
 
-        Vehicle[] vehicles = {
-            new Car("Tesla", "Roadster", 2026, 4),
-            new Motorcycle("NMAX", "V3", 2026, "Matic")
-        };
+        Vehicle[] vehicles = { car, motor };
 
         for (Vehicle currentVehicle : vehicles) {
             printDetails(currentVehicle);
             printAction(currentVehicle);
             System.out.println();
+        }
+
+        System.out.println("=== Interface ===");
+
+        Printer printer = new Printer();
+
+        Serviceable[] serviceItems = { car, motor, truck, printer };
+
+        for (Serviceable item : serviceItems) {
+            performService(item);
         }
     }
 }
